@@ -137,22 +137,13 @@ footer{border-top:1px solid var(--border);padding:20px 0;margin-top:20px;font-si
 <footer>Economy of Sports · NBA & WNBA Finance · Live wire refreshes automatically</footer>
 
 <script>
-/* ============================================================
-   MANUAL NEWS — Add breaking stories here anytime!
-   Copy one line inside the array and edit the fields.
-   league must be: 'nba', 'wnba', or 'both'
-   ============================================================ */
+/* Add breaking stories here anytime */
 const MANUAL_NEWS = [
-  // Example (delete or replace with real breaking news):
-  // {title:'NBA announces new expansion timeline', link:'https://www.espn.com/nba/', pubDate:new Date().toISOString(), source:'ESPN', description:'League governors discuss expansion fee and cities.', league:'nba'},
+  // {title:'Headline', link:'https://...', pubDate:new Date().toISOString(), source:'ESPN', description:'Summary...', league:'nba'}
 ];
 
-/* ============================================================
-   FRANCHISE VALUATIONS — All 30 NBA + All 13 WNBA
-   (Approximate latest Forbes / Sportico reported figures in $Millions)
-   ============================================================ */
+/* All 30 NBA + 13 WNBA valuations */
 const VALUATIONS = [
-  // NBA (30)
   {rank:1,team:'Golden State Warriors',abbr:'GSW',league:'nba',valueM:8800,yoy:9.0,revenueM:780,owner:'Joe Lacob'},
   {rank:2,team:'New York Knicks',abbr:'NYK',league:'nba',valueM:7500,yoy:8.5,revenueM:620,owner:'MSG Sports'},
   {rank:3,team:'Los Angeles Lakers',abbr:'LAL',league:'nba',valueM:7100,yoy:7.6,revenueM:590,owner:'Buss Family / AEG'},
@@ -183,8 +174,6 @@ const VALUATIONS = [
   {rank:28,team:'Oklahoma City Thunder',abbr:'OKC',league:'nba',valueM:2450,yoy:6.0,revenueM:195,owner:'Clay Bennett'},
   {rank:29,team:'New Orleans Pelicans',abbr:'NOP',league:'nba',valueM:2400,yoy:4.1,revenueM:190,owner:'Gayle Benson'},
   {rank:30,team:'Memphis Grizzlies',abbr:'MEM',league:'nba',valueM:2350,yoy:4.3,revenueM:185,owner:'Robert Pera'},
-
-  // WNBA (13)
   {rank:31,team:'New York Liberty',abbr:'NYL',league:'wnba',valueM:450,yoy:30.0,revenueM:55,owner:'Joe Tsai / Clara Wu'},
   {rank:32,team:'Las Vegas Aces',abbr:'LVA',league:'wnba',valueM:320,yoy:24.0,revenueM:42,owner:'Mark Davis'},
   {rank:33,team:'Indiana Fever',abbr:'IND',league:'wnba',valueM:300,yoy:35.0,revenueM:40,owner:'Herb Simon'},
@@ -200,9 +189,6 @@ const VALUATIONS = [
   {rank:43,team:'Dallas Wings',abbr:'DAL',league:'wnba',valueM:155,yoy:11.5,revenueM:20,owner:'Bill Cameron'}
 ];
 
-/* ============================================================
-   SPONSORSHIPS
-   ============================================================ */
 const SPONSORSHIPS = [
   {brand:'Nike',partner:'NBA (league-wide)',league:'nba',type:'Apparel',annualM:1000,term:'2017–2037'},
   {brand:'Google',partner:'NBA (league-wide)',league:'nba',type:'Jersey patch',annualM:180,term:'2023–2027'},
@@ -219,9 +205,6 @@ const SPONSORSHIPS = [
   {brand:'CarMax',partner:'New York Liberty',league:'wnba',type:'Jersey patch',annualM:2.5,term:'2024–2027'}
 ];
 
-/* ============================================================
-   TOP PLAYER EARNINGS — 20 NBA + 13 WNBA
-   ============================================================ */
 const SALARIES = [
   {rank:1,player:'Stephen Curry',team:'Golden State Warriors',league:'nba',salaryM:55.8,endorsementsM:100.0,totalM:155.8},
   {rank:2,player:'LeBron James',team:'Los Angeles Lakers',league:'nba',salaryM:48.7,endorsementsM:70.0,totalM:118.7},
@@ -243,8 +226,6 @@ const SALARIES = [
   {rank:18,player:'Anthony Edwards',team:'Minnesota Timberwolves',league:'nba',salaryM:42.3,endorsementsM:12.0,totalM:54.3},
   {rank:19,player:'Trae Young',team:'Atlanta Hawks',league:'nba',salaryM:43.0,endorsementsM:6.0,totalM:49.0},
   {rank:20,player:'Zion Williamson',team:'New Orleans Pelicans',league:'nba',salaryM:36.7,endorsementsM:9.0,totalM:45.7},
-
-  // WNBA (13)
   {rank:21,player:'Caitlin Clark',team:'Indiana Fever',league:'wnba',salaryM:0.34,endorsementsM:11.0,totalM:11.34},
   {rank:22,player:'Sabrina Ionescu',team:'New York Liberty',league:'wnba',salaryM:0.20,endorsementsM:4.0,totalM:4.20},
   {rank:23,player:"A'ja Wilson",team:'Las Vegas Aces',league:'wnba',salaryM:0.20,endorsementsM:3.0,totalM:3.20},
@@ -261,4 +242,14 @@ const SALARIES = [
 ];
 
 const FALLBACK_NEWS = [
-  {title:'NBA finalizes 11-year, $77B media rights package',link:'https://www.espn.com/nba/',pubDate:new Date().toISOString(),source:'ESPN',description:'ESPN, NBC, and Amazon split national broadcast and streaming rights starting next sea
+  {title:'NBA finalizes 11-year, $77B media rights package',link:'https://www.espn.com/nba/',pubDate:new Date().toISOString(),source:'ESPN',description:'ESPN, NBC, and Amazon split national broadcast and streaming rights starting next season.',league:'nba'},
+  {title:'WNBA signs $2.2B media rights deal across four partners',link:'https://www.espn.com/wnba/',pubDate:new Date().toISOString(),source:'ESPN',description:'Landmark 11-year agreement expands WNBA national coverage across cable and streaming.',league:'wnba'},
+  {title:'Caitlin Clark expands signature Nike endorsement line',link:'https://www.espn.com/wnba/',pubDate:new Date().toISOString(),source:'Sports Business',description:'Multi-year footwear and apparel deal anchors the fastest-growing endorsement portfolio in basketball.',league:'wnba'},
+  {title:'Boston Celtics ownership sale sets $6.1B record',link:'https://www.espn.com/nba/',pubDate:new Date().toISOString(),source:'ESPN',description:'Largest franchise valuation sale in North American sports history.',league:'nba'}
+];
+
+let currentLeague = 'all';
+let liveArticles = [...FALLBACK_NEWS];
+
+const $ = id => document.getElementById(id);
+const fmtM = v => v >= 1000 ? `$${(v/1000
